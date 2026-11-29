@@ -5,8 +5,15 @@ echo "saas_shorturl"
 INITAL_DIR=$(pwd)
 
 cd ..
+if [[ ! -f ./_repo_vars.sh ]]; then
+  echo "_repo_vars.sh doesn't exist - are you in correct directory?"
+  cd ${INITAL_DIR}
+  exit 1
+fi
 source ./_repo_vars.sh
 cd ${INITAL_DIR}
+
+source ../.venv/bin/activate
 
 SAAS_APIAPP_MASTERPASSWORDFORPASSHASH=wefgFvGFt5433e
 
@@ -16,7 +23,7 @@ SAAS_APIAPP_MASTERPASSWORDFORPASSHASH=wefgFvGFt5433e
 EXTPORT80FORSECURITY=8099
 
 PYTHON_CMD=python
-# We are using venv - see source command velow
+# We are using venv - see source command below
 #if [ E${EXTPYTHONCMD} != "E" ]; then
 #  PYTHON_CMD=${EXTPYTHONCMD}
 #fi
@@ -53,6 +60,12 @@ fi
 
 APP_DIR=.
 
+OBJECT_STORE_LOCATION="./objectstoredata"
+if [ ! -d ${OBJECT_STORE_LOCATION} ]; then
+  mkdir -p ${OBJECT_STORE_LOCATION}
+fi
+
+export APIAPP_PROJECT_NAME="${PROJECT_NAME}"
 export APIAPP_MODE=DEVELOPER
 export APIAPP_JWTSECRET="gldskajld435sFFkfjlkfdsj"
 export APIAPP_JWTSKIPSIGNATURECHECK=N
@@ -63,7 +76,7 @@ export APIAPP_FRONTENDURL=${EXTURL}:${EXTPORT}/frontend
 export APIAPP_APIACCESSSECURITY=[]
 export APIAPP_PORT=8096
 ##export APIAPP_OBJECTSTORECONFIG="{\"Type\":\"Memory\"}"
-export APIAPP_OBJECTSTORECONFIG="{\"Type\": \"SimpleFileStore\",\"BaseLocation\": \"./objectstoredata\"}"
+export APIAPP_OBJECTSTORECONFIG="{\"Type\": \"SimpleFileStore\",\"BaseLocation\": \"${OBJECT_STORE_LOCATION}\"}"
 export APIAPP_COMMON_ACCESSCONTROLALLOWORIGIN="http://localhost:8080"
 
 # Shorturl specific params

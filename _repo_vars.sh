@@ -8,4 +8,4 @@ export PROJECT_NAME=${PROJECT_NAME:-/}
 # export MEMSET_CLOUD_ROOT=/memset_cloud
 # export QUASARBUILDIMAGE="metcarob/docker-build-quasar-app:0.0.33"
 
-export RJM_USERMANAGEMENT_CONTAINER="metcarob/saas_user_management:0.1.6"
+export RJM_USERMANAGEMENT_CONTAINER="metcarob/saas_user_management:0.1.26_nonkongver"

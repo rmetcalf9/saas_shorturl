@@ -23,6 +23,7 @@ userPrivateAPIPrefix = '/api/private/user'
 publicAPIPrefix = '/api/public/r'
 
 env = {
+  'APIAPP_PROJECT_NAME': 'saas_shorturl',
   'APIAPP_MODE': 'DOCKER',
   'APIAPP_JWTSECRET': 'DOsaddsaCKER',
   'APIAPP_VERSION': 'TEST-3.3.3',
