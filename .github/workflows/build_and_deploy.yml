@@ -38,40 +38,33 @@ jobs:
             kv/data/asfplatform/webapps/${{ env.PROJECT_NAME }}/ssh ssh_host | SSH_HOST ;
             kv/data/asfplatform/webapps/${{ env.PROJECT_NAME }}/ssh ssh_user | SSH_USER
 
-#      - name: Unit tests
-#        run: |
-#          source ./_repo_vars.sh && \
-#          echo "Running uint tests for ${PROJECT_NAME}" && \
-#          docker run --rm -v "$PWD/services:/opt/services" -v "$PWD/templates:/templates" -w /opt/services \
-#            ${RJM_PYTHON_TEST_IMAGE} \
-#            sh -c "pip3 install --no-cache-dir -r ./src/requirements.txt && \
-#                   pip3 install --no-cache-dir -r ./testContainer/requirements.txt && \
-#                   SKIPSQLALCHEMYTESTS=Y APIAPP_TEMPLATE_DIR=/templates python3 -m pytest ./test"
-#
-#      - name: Build frontend
-#        run: |
-#          source ./_repo_vars.sh && \
-#          docker run --rm -v "$PWD:/opt/work" -w /opt/work \
-#            ${QUASARBUILDIMAGE} \
-#            -c "build_quasar_app ./frontend ${QUASARBUILDMODE} ${RJM_VERSION}"
-#
-#      - name: Build main image
-#        run: |
-#          source ./_repo_vars.sh && \
-#          docker build --build-arg PROJECT_NAME="${PROJECT_NAME}" --build-arg QUASARBUILDMODE="${QUASARBUILDMODE}" -t ghcr.io/${{ github.repository_owner }}/${PROJECT_NAME}:${RJM_VERSION} .
-#
-#      - name: Build test image
-#        run: |
-#          source ./_repo_vars.sh && \
-#          docker build \
-#            -t ${DOCKER_USERNAME}/${PROJECT_NAME}test:develop \
-#            -f services/testContainer/Dockerfile services/testContainer
-#
-#      - name: Container level tests
-#        run: |
-#          source ./_repo_vars.sh && \
-#          docker compose -f .github/compose-test.yml up --abort-on-container-exit --exit-code-from main_apptest
-#
+      - name: Unit tests
+        run: |
+          source ./_repo_vars.sh && \
+          echo "Running uint tests for ${PROJECT_NAME}" && \
+          docker run --rm -v "$PWD/services:/opt/services" -v "$PWD/templates:/templates" -w /opt/services \
+            ${RJM_PYTHON_TEST_IMAGE} \
+            sh -c "pip3 install --no-cache-dir -r ./src/requirements.txt && \
+                   pip3 install --no-cache-dir -r ./testContainer/requirements.txt && \
+                   python3 -m pytest ./test"
+
+      - name: Build main image
+        run: |
+          source ./_repo_vars.sh && \
+          docker build --build-arg PROJECT_NAME="${PROJECT_NAME}" -t ghcr.io/${{ github.repository_owner }}/${PROJECT_NAME}:${RJM_VERSION} .
+
+      - name: Build test image
+        run: |
+          source ./_repo_vars.sh && \
+          docker build \
+            -t ${DOCKER_USERNAME}/${PROJECT_NAME}test:develop \
+            -f services/testContainer/Dockerfile services/testContainer
+
+      - name: Container level tests
+        run: |
+          source ./_repo_vars.sh && \
+          docker compose -f .github/compose-test.yml up --abort-on-container-exit --exit-code-from main_apptest
+
 #      - name: Log in to GitHub Container Registry
 #        uses: docker/login-action@v3
 #        with:

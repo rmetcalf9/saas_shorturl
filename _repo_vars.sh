@@ -7,10 +7,10 @@ export RJM_MAJOR_VERSION=$(echo ${RJM_VERSION%%.*})
 
 export RJM_PYTHON_TEST_IMAGE=python:3.14
 
+export DOCKER_USERNAME=ghcr.io/rmetcalf9
 
 # export RJM_DOCKER_SERVICE_NAME=${PROJECT_NAME}_${RJM_VERSION_UNDERSCORE}
 # export MEMSET_CLOUD_ROOT=/memset_cloud
-# export QUASARBUILDIMAGE="metcarob/docker-build-quasar-app:0.0.33"
 
 export RJM_USERMANAGEMENT_CONTAINER="metcarob/saas_user_management:0.1.26_nonkongver"
 

@@ -5,6 +5,9 @@ FROM python:3.11-bookworm
 # =========================
 LABEL maintainer="Robert Metcalf"
 
+ARG PROJECT_NAME
+ENV APIAPP_PROJECT_NAME=${PROJECT_NAME}
+
 # =========================
 # Environment
 # =========================
