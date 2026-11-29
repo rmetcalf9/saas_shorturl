@@ -77,57 +77,66 @@ jobs:
           source ./_repo_vars.sh
           docker push ghcr.io/${{ github.repository_owner }}/${PROJECT_NAME}:${RJM_VERSION}
 
-#      - name: Deploy to Docker Swarm
-#        run: |
-#          source ./_repo_vars.sh
-#          mkdir -p ~/.ssh
-#          chmod 700 ~/.ssh
-#
-#          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
-#          chmod 600 ~/.ssh/deploy_key
-#
-#          python3 - <<'PY' | ssh \
-#            -o IdentitiesOnly=yes \
-#            -o StrictHostKeyChecking=no \
-#            -o UserKnownHostsFile=/dev/null \
-#            -i ~/.ssh/deploy_key \
-#            -p "$SSH_PORT" \
-#            "$SSH_USER@$SSH_HOST"
-#
-#          import json
-#          import os
-#
-#          project_name = os.environ["PROJECT_NAME"]
-#          rjm_major_version = os.environ["RJM_MAJOR_VERSION"]
-#
-#          request = {
-#              "operation": "deploy",
-#              "version": os.environ["RJM_VERSION"],
-#              "project_name": project_name,
-#              "target_server": os.environ["TARGET_SERVER"],
-#              "docker_username": os.environ["DOCKER_USERNAME"],
-#              "gchr_pat": os.environ["GCHR_PAT"],
-#              "extra_environment": {
-#                  "APIAPP_DEFAULTHOMEADMINUSERNAME": "admin",
-#                  "APIAPP_APIURL": f"https://api2.metcarob.com/{project_name}/v{rjm_major_version}/public/api",
-#                  "APIAPP_APIDOCSURL": f"https://api2.metcarob.com/{project_name}/v{rjm_major_version}/public/web/apidocs",
-#                  "APIAPP_FRONTENDURL": f"https://api2.metcarob.com/{project_name}/v{rjm_major_version}/public/web/frontend",
-#                  "APIAPP_COMMON_ACCESSCONTROLALLOWORIGIN": (
-#                      "https://api2.metcarob.com,"
-#                      "https://platform.agentskillforge.com,"
-#                      "https://localhost,"
-#                      "http://localhost"
-#                  ),
-#                  "APIAPP_JWTSECRETVAULT": "/asfplatform/webapps/_common:APIAPP_JWTSECRET",
-#                  "APIAPP_VAULTPROJECTSPATHVAULT": f"asfplatform/webapps/{project_name}:APIAPP_VAULTPROJECTSPATH",
-#                  "APIAPP_VAULTMATRIXCREDSPATHVAULT": f"asfplatform/webapps/{project_name}:APIAPP_VAULTMATRIXCREDSPATH",
-#                  "APIAPP_OBJECTSTORECONFIGVAULT":  f"asfplatform/webapps/{project_name}:APIAPP_OBJECTSTORECONFIG"
-#              }
-#          }
-#
-#          print(json.dumps(request))
-#          PY
-#
+      - name: Deploy to Docker Swarm
+        run: |
+          source ./_repo_vars.sh
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          python3 - <<'PY' | ssh \
+            -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=no \
+            -o UserKnownHostsFile=/dev/null \
+            -i ~/.ssh/deploy_key \
+            -p "$SSH_PORT" \
+            "$SSH_USER@$SSH_HOST"
+
+          import json
+          import os
+
+          project_name = os.environ["PROJECT_NAME"]
+          rjm_major_version = os.environ["RJM_MAJOR_VERSION"]
+
+          request = {
+              "operation": "deploy",
+              "version": os.environ["RJM_VERSION"],
+              "project_name": project_name,
+              "target_server": os.environ["TARGET_SERVER"],
+              "docker_username": os.environ["DOCKER_USERNAME"],
+              "gchr_pat": os.environ["GCHR_PAT"],
+              "extra_environment": {
+                  "APIAPP_APIURL": f"https://api2.metcarob.com/{project_name}/v{rjm_major_version}/public/api",
+                  "APIAPP_APIDOCSURL": f"https://api2.metcarob.com/{project_name}/v{rjm_major_version}/public/web/apidocs",
+                  "APIAPP_FRONTENDURL": f"https://api2.metcarob.com/{project_name}/v{rjm_major_version}/public/web/frontend",
+                  "APIAPP_COMMON_ACCESSCONTROLALLOWORIGIN": (
+                    "http://localhost,"
+                    "https://localhost,"
+                    "https://socialclubhub.app,"
+                    "https://api.metcarob.com,"
+                    "https://api2.metcarob.com,"
+                    "https://challengeswipe.com,"
+                    "http://platform.challengeswipe.com"
+                  ),
+                  "APIAPP_JWTSECRETVAULT": "/asfplatform/webapps/_common:APIAPP_JWTSECRET",
+                  "APIAPP_OBJECTSTORECONFIGVAULT":  f"asfplatform/webapps/{project_name}/objectstore:APIAPP_OBJECTSTORECONFIG",
+                  "APIAPP_REDIRECTPREFIX": "http://rjm2.cc",
+                  "APIAPP_URLEXPIREDAYS": "366",
+                  "APIAPP_DESTWHITELIST": (
+                    "{"
+                      "\"social\":[\"https://socialclubhub.app/#/social/\"],"
+                      "\"challengeapp\":[\"https://challengeswipe.com/#/challengeapp/\"],"
+                      "\"challengeappstage\":[\"https://challengewsipe.com/#/challengeappstage/\"]"
+                    "}"
+                  )
+              }
+          }
+
+          print(json.dumps(request))
+          PY
+
 #      - name: Test the newly deployed container using test endpoint
 #        run: |
 #          source ./_repo_vars.sh && \
