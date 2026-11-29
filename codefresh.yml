@@ -129,6 +129,10 @@ steps:
           --name ${RJM_DOCKER_SERVICE_NAME}
           --network main_net
           --secret saas_jwtsecret
+          -e APIAPP_PROJECT_NAME=saas_social
+          -e APIAPP_VAULT_URL=MOCK
+          -e APIAPP_VAULT_ROLE_ID=MOCK
+          -e APIAPP_VAULT_SECRET_ID=MOCK
           -e APIAPP_APIURL=https://api.metcarob.com/saas_shorturl/v${{RJM_MAJOR_VERSION}}/public/api
           -e APIAPP_APIDOCSURL=https://api.metcarob.com/saas_shorturl/v${{RJM_MAJOR_VERSION}}/public/web/apidocs
           -e APIAPP_FRONTENDURL=https://api.metcarob.com/saas_shorturl/v${{RJM_MAJOR_VERSION}}/public/web/frontend
