@@ -16,7 +16,7 @@ services:
       APIAPP_URLEXPIREDAYS: 366
       APIAPP_DEFAULTMASTERTENANTJWTCOLLECTIONALLOWEDORIGINFIELD: http://localhost
       APIAPP_COMMON_ACCESSCONTROLALLOWORIGIN: http://localhost
-      APIAPP_DESTWHITELIST: '{"challengeapp": [https://challengeswipe.com/#/challengeapp/], "challengeappstage": [https://challengeswipe.com/#/challengeappstage/]}'
+      APIAPP_DESTWHITELIST: '{"challengeapp": ["https://challengeswipe.com/#/challengeapp/"], "challengeappstage": ["https://challengeswipe.com/#/challengeappstage/"]}'
 
   main_apptest:
     image: ${DOCKER_USERNAME}/${DOCKER_IMAGENAME}test:develop
