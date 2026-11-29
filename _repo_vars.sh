@@ -8,6 +8,7 @@ export RJM_MAJOR_VERSION=$(echo ${RJM_VERSION%%.*})
 export RJM_PYTHON_TEST_IMAGE=python:3.14
 
 export DOCKER_USERNAME=ghcr.io/rmetcalf9
+export DOCKER_IMAGENAME=${PROJECT_NAME}
 
 # export RJM_DOCKER_SERVICE_NAME=${PROJECT_NAME}_${RJM_VERSION_UNDERSCORE}
 # export MEMSET_CLOUD_ROOT=/memset_cloud
