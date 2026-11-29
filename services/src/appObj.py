@@ -2,20 +2,23 @@
 # to be constructed by app.py
 from flask import request
 
-from baseapp_for_restapi_backend_with_swagger import AppObjBaseClass as parAppObj, readFromEnviroment, getInvalidEnvVarParamaterException
+from baseapp_for_restapi_backend_with_swagger import AppObjBaseClass as parAppObj, getReadFromEnviromentFn, getInvalidEnvVarParamaterException
 
 def readDictFromEnviroment(
   env,
   envVarName,
   defaultValue,
+  vaultClient,
   safeToOutput=False
 ):
-  valueJSON = readFromEnviroment(
+  valueJSON = getReadFromEnviromentFn(
     env=env,
     envVarName=envVarName,
     defaultValue=defaultValue,
-    acceptableValues=None
-  )
+    acceptableValues=None,
+    nullValueAllowed=False,
+    vaultClient=vaultClient
+  )()
   valueDict = None
   try:
     if valueJSON != '{}':
@@ -81,16 +84,17 @@ class appObjClass(parAppObj):
   def init(self, env, serverStartTime, testingMode = False):
     ##self.setupLogging() Comment in when debugging
 
-    super(appObjClass, self).init(env, serverStartTime, testingMode, serverinfoapiprefix='public/info')
+    super(appObjClass, self).init(env, serverStartTime, testingMode, serverinfoapiprefix='public/info', useVault=True)
     ##print("appOBj init")
 
-    self.APIAPP_REDIRECTPREFIX = readFromEnviroment(
+    self.APIAPP_REDIRECTPREFIX = getReadFromEnviromentFn(
       env=env,
       envVarName='APIAPP_REDIRECTPREFIX',
       defaultValue=None,
       acceptableValues=None,
-      nullValueAllowed=False
-    )
+      nullValueAllowed=False,
+      vaultClient=self.vaultClient
+    )()
     print("APIAPP_REDIRECTPREFIX:", self.APIAPP_REDIRECTPREFIX)
     if self.APIAPP_REDIRECTPREFIX.endswith("/"):
       raise InvalidRedirectPrefixException
@@ -98,13 +102,14 @@ class appObjClass(parAppObj):
       if not self.APIAPP_REDIRECTPREFIX.startswith("https://"):
         raise InvalidRedirectPrefixException
 
-    self.APIAPP_URLEXPIREDAYS = readFromEnviroment(
+    self.APIAPP_URLEXPIREDAYS = getReadFromEnviromentFn(
       env=env,
       envVarName='APIAPP_URLEXPIREDAYS',
       defaultValue=None,
       acceptableValues=None,
-      nullValueAllowed=False
-    )
+      nullValueAllowed=False,
+      vaultClient=self.vaultClient
+    )()
     print("APIAPP_URLEXPIREDAYS:", self.APIAPP_URLEXPIREDAYS)
     self.APIAPP_URLEXPIREDAYS = int(self.APIAPP_URLEXPIREDAYS)
     if (self.APIAPP_URLEXPIREDAYS < 0):
@@ -114,16 +119,18 @@ class appObjClass(parAppObj):
     objectStoreConfigDict = readDictFromEnviroment(
       env=env,
       envVarName='APIAPP_OBJECTSTORECONFIG',
-      defaultValue='{}'
+      defaultValue='{}',
+      vaultClient=self.vaultClient
     )
 
-    self.APIAPP_OBJECTSTOREDETAILLOGGING = readFromEnviroment(
+    self.APIAPP_OBJECTSTOREDETAILLOGGING = getReadFromEnviromentFn(
       env=env,
       envVarName='APIAPP_OBJECTSTOREDETAILLOGGING',
       defaultValue='N',
       acceptableValues=['Y', 'N'],
-      nullValueAllowed=True
-    ).strip()
+      nullValueAllowed=True,
+      vaultClient=self.vaultClient
+    )().strip()
     if (self.APIAPP_OBJECTSTOREDETAILLOGGING=='Y'):
       print("APIAPP_OBJECTSTOREDETAILLOGGING set to Y - statement logging enabled")
 
@@ -142,7 +149,8 @@ class appObjClass(parAppObj):
       env=env,
       envVarName='APIAPP_DESTWHITELIST',
       defaultValue='{}',
-      safeToOutput=True
+      safeToOutput=True,
+      vaultClient=self.vaultClient
     )
     if self.APIAPP_DESTWHITELIST is None:
       self.APIAPP_DESTWHITELIST = {}
