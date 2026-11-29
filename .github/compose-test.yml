@@ -1,0 +1,27 @@
+version: "2"
+services:
+  main_app:
+    image: ${DOCKER_USERNAME}/${PROJECT_NAME}:${RJM_VERSION}
+    environment:
+      APIAPP_PROJECT_NAME: ${PROJECT_NAME}
+      APIAPP_VAULT_URL: "MOCK"
+      APIAPP_VAULT_ROLE_ID: "MOCK"
+      APIAPP_VAULT_SECRET_ID: "MOCK"
+      APIAPP_JWTSECRET: someDummy3245SecretForTesting
+      APIAPP_APIURL: http://${PROJECT_NAME}:80/api
+      APIAPP_APIDOCSURL: http://${PROJECT_NAME}:80/apidocs
+      APIAPP_FRONTENDURL: http://${PROJECT_NAME}:80/frontend
+      APIAPP_OBJECTSTORECONFIG: '{"Type": "Memory"}'
+      APIAPP_REDIRECTPREFIX: http://rjmd.uk
+      APIAPP_URLEXPIREDAYS: 366
+      APIAPP_DEFAULTMASTERTENANTJWTCOLLECTIONALLOWEDORIGINFIELD: http://localhost
+      APIAPP_COMMON_ACCESSCONTROLALLOWORIGIN: http://localhost
+      APIAPP_DESTWHITELIST: '{"challengeapp": [https://challengeswipe.com/#/challengeapp/], "challengeappstage": [https://challengeswipe.com/#/challengeappstage/]}'
+
+  main_apptest:
+    image: ${DOCKER_USERNAME}/${DOCKER_IMAGENAME}test:develop
+    command: /run_tests_with_wait.sh
+    environment:
+      TESTPARAM_EXPECTED_CONTAINER_VERSION: ${RJM_VERSION}
+      TESTPARAM_ENDPOINTURL: http://main_app:80
+      TESTPARAM_THROUGHKONG: FALSE
