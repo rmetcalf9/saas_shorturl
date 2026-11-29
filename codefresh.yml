@@ -95,10 +95,10 @@ steps:
         container_under_test:
           image: ${{build_the_image}}
           environment:
-            - APIAPP_PROJECT_NAME="saas_social"
-            - APIAPP_VAULT_URL="MOCK"
-            - APIAPP_VAULT_ROLE_ID="MOCK"
-            - APIAPP_VAULT_SECRET_ID="MOCK"
+            - APIAPP_PROJECT_NAME=saas_social
+            - APIAPP_VAULT_URL=MOCK
+            - APIAPP_VAULT_ROLE_ID=MOCK
+            - APIAPP_VAULT_SECRET_ID=MOCK
             - APIAPP_JWTSECRET="someDummy3245SecretForTesting"
             - APIAPP_APIURL=http://container_under_test:80/api
             - APIAPP_APIDOCSURL=http://container_under_test:80/apidocs
