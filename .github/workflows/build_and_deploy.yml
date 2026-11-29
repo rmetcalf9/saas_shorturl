@@ -65,18 +65,18 @@ jobs:
           source ./_repo_vars.sh && \
           docker compose -f .github/compose-test.yml up --abort-on-container-exit --exit-code-from main_apptest
 
-#      - name: Log in to GitHub Container Registry
-#        uses: docker/login-action@v3
-#        with:
-#          registry: ghcr.io
-#          username: ${{ github.actor }}
-#          password: ${{ secrets.GITHUB_TOKEN }}
-#
-#      - name: Push image to GitHub Container Registry
-#        run: |
-#          source ./_repo_vars.sh
-#          docker push ghcr.io/${{ github.repository_owner }}/${PROJECT_NAME}:${RJM_VERSION}
-#
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Push image to GitHub Container Registry
+        run: |
+          source ./_repo_vars.sh
+          docker push ghcr.io/${{ github.repository_owner }}/${PROJECT_NAME}:${RJM_VERSION}
+
 #      - name: Deploy to Docker Swarm
 #        run: |
 #          source ./_repo_vars.sh
