@@ -107,7 +107,6 @@ jobs:
               "target_server": os.environ["TARGET_SERVER"],
               "docker_username": os.environ["DOCKER_USERNAME"],
               "gchr_pat": os.environ["GCHR_PAT"],
-              "extra_hosts_main_url_replacement_string": "/public/api/r/$1",
               "extra_environment": {
                   "APIAPP_APIURL": f"https://api2.metcarob.com/{project_name}/v{rjm_major_version}/public/api",
                   "APIAPP_APIDOCSURL": f"https://api2.metcarob.com/{project_name}/v{rjm_major_version}/public/web/apidocs",
@@ -176,7 +175,8 @@ jobs:
               "operation": "deployprod",
               "version": os.environ["RJM_VERSION"],
               "project_name": project_name,
-              "extra_hosts": ["rjm2.cc"]
+              "extra_hosts": ["rjm2.cc"],
+              "extra_hosts_main_url_replacement_string": "/public/api/r/$1",
           }
 
           print(json.dumps(request))
