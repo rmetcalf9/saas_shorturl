@@ -175,7 +175,7 @@ jobs:
               "operation": "deployprod",
               "version": os.environ["RJM_VERSION"],
               "project_name": project_name,
-              "extra_hosts": []
+              "extra_hosts": ["rjm2.cc"]
           }
 
           print(json.dumps(request))
